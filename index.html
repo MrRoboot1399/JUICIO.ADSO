@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENA - Ingreso al Sistema</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="logo-container">
+        <img src="css/logoSena.png" alt="Logo SENA" class="sena-logo">
+      </div>
+
+      <h1>Sistema de Juicios Evaluativos</h1>
+      <p class="subtitle">SENA - Centro de Teleinformática y Producción Industrial</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="usuario">Nombre de Usuario</label>
+          <input type="text" id="usuario" name="usuario" required placeholder="Ingrese su nombre" autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" required placeholder="Ingrese su contraseña" autocomplete="current-password">
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <button type="submit" class="btn-primary">Ingresar</button>
+        
+        <p class="login-help">Ingrese con su nombre y la contraseña: <strong>06102025</strong></p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { validarIngreso } from './js/validarIngreso.js';
+
+    const form = document.getElementById('loginForm');
+    const errorMessage = document.getElementById('errorMessage');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const usuario = document.getElementById('usuario').value.trim();
+      const password = document.getElementById('password').value;
+
+      errorMessage.textContent = '';
+      errorMessage.style.display = 'none';
+
+      if (validarIngreso(usuario, password)) {
+        window.location.href = 'juiciosAprendicesFicha.html';
+      } else {
+        errorMessage.textContent = 'La contraseña es incorrecta';
+        errorMessage.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

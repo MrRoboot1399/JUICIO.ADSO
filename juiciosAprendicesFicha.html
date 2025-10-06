@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENA - Juicios Evaluativos por Aprendiz</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="main-page">
+  <div class="container">
+    <header class="header">
+      <div class="logo-container">
+        <img src="css/logofinal.png" alt="Logo SENA" class="sena-logo">
+      </div>
+
+      <div class="header-content">
+        <div class="user-info">
+          <span>Usuario: <strong id="nombreUsuario"></strong></span>
+        </div>
+        <button id="btnSalir" class="btn-secondary">Salir</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="selection-panel">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="selectFicha">Seleccione Ficha:</label>
+            <select id="selectFicha" class="form-control">
+              <option value="">SELECCIONE</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="selectAprendiz">No. Documento Aprendiz:</label>
+            <select id="selectAprendiz" class="form-control" disabled>
+              <option value="">Seleccione primero una ficha</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Programa:</label>
+            <input type="text" id="programa" class="form-control" readonly placeholder="Programa">
+          </div>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <div class="info-row">
+          <div class="info-field">
+            <label>Nombres:</label>
+            <input type="text" id="nombres" class="form-control" readonly>
+          </div>
+
+          <div class="info-field">
+            <label>Estado Aprendiz:</label>
+            <input type="text" id="estadoAprendiz" class="form-control" readonly>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-field">
+            <label>Apellidos:</label>
+            <input type="text" id="apellidos" class="form-control" readonly>
+          </div>
+
+          <div class="info-stats">
+            <div class="stat-item">
+              <label>Total Juicios Evaluados:</label>
+              <span id="totalEvaluados" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <label>Total Juicios por Evaluar:</label>
+              <span id="totalPorEvaluar" class="stat-value">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Competencia</th>
+              <th>Resultado de Aprendizaje</th>
+              <th>Juicio Evaluación</th>
+              <th>Fecha y Hora</th>
+              <th>Instructor que Evaluó</th>
+            </tr>
+          </thead>
+          <tbody id="tablaJuicios">
+            <tr>
+              <td colspan="5" class="no-data">Seleccione una ficha y un aprendiz para ver los juicios</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="footer-info">
+        <p id="footerText">Elaborado por Juan Felipe Giraldo</p>
+        <p>Tecnólogo en Análisis y Desarrollo de Software</p>
+        <p id="fichaNumber">Ficha: 3064975</p>
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
